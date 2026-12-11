@@ -111,6 +111,17 @@ async def health():
     return {"status": "ok"}
 
 
+@app.get("/")
+async def root():
+    return {"name": "AI Research Assistant", "status": "ok"}
+
+
+@app.get("/.well-known/appspecific/com.chrome.devtools.json")
+async def chrome_devtools_metadata():
+    # Chrome may request this metadata endpoint while DevTools is open.
+    return {}
+
+
 @app.post("/api/research")
 async def start_research(req: ResearchRequest):
     topic = req.topic.strip()
